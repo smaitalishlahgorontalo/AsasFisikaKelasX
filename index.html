@@ -1,1 +1,1722 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBT ASAS Ganjil 2026/2027 - FISIKA KELAS X | SMA IT AL ISHLAH</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
 
+  <!-- ==================== GLOBAL LOADING OVERLAY ==================== -->
+  <div id="loadingOverlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex-col items-center justify-center p-4">
+    <div class="bg-white rounded-2xl p-6 sm:p-8 max-w-sm w-full shadow-2xl flex flex-col items-center text-center">
+      <div class="w-12 h-12 border-4 border-brand-100 border-t-brand-600 rounded-full animate-spin mb-4"></div>
+      <h3 id="loadingTitle" class="text-lg font-bold text-slate-800">Memuat Data...</h3>
+      <p id="loadingSubtitle" class="text-sm text-slate-500 mt-1">Sedang menghubungkan ke server sekolah, mohon tunggu sebentar.</p>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM MODAL DIALOG ==================== -->
+  <div id="customModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden transform transition-all">
+      <div class="p-6">
+        <div class="flex items-start gap-4">
+          <div id="modalIconContainer" class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 bg-amber-100 text-amber-600">
+            <!-- Icon injected via JS -->
+          </div>
+          <div class="flex-1">
+            <h3 id="modalTitle" class="text-lg font-bold text-slate-900">Konfirmasi</h3>
+            <p id="modalMessage" class="text-sm text-slate-600 mt-1.5 leading-relaxed">Pesan konfirmasi.</p>
+          </div>
+        </div>
+      </div>
+      <div id="modalActions" class="bg-slate-50 px-6 py-4 flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 border-t border-slate-100">
+        <!-- Buttons injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VIEW 1: LOGIN / VERIFIKASI PESERTA ==================== -->
+  <main id="loginView" class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-lg bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 overflow-hidden">
+      <!-- Header Banner -->
+      <div class="bg-gradient-to-br from-brand-800 via-brand-700 to-brand-600 p-6 sm:p-8 text-white text-center relative overflow-hidden">
+        <div class="absolute -right-8 -top-8 w-36 h-36 bg-white/10 rounded-full blur-xl"></div>
+        <div class="absolute -left-8 -bottom-8 w-32 h-32 bg-brand-900/20 rounded-full blur-xl"></div>
+        
+        <div class="relative z-10 flex flex-col items-center">
+          <div class="w-20 h-20 bg-white rounded-2xl p-2 shadow-lg mb-4 flex items-center justify-center">
+            <img 
+              src="https://iili.io/Ce8iqts.png" 
+              alt="Logo SMA IT Al Ishlah" 
+              class="w-full h-full object-contain"
+              onerror="this.onerror=null; this.src='https://placehold.co/120x120/059669/ffffff?text=AL+ISHLAH';"
+            />
+          </div>
+          <span class="inline-block px-3 py-1 bg-white/15 backdrop-blur-md rounded-full text-xs font-semibold tracking-wider uppercase mb-2">
+            Computer-Based Test (CBT) • Kelas X
+          </span>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">SMA ISLAM TERPADU AL ISHLAH</h1>
+          <p class="text-brand-100 text-xs sm:text-sm mt-1 font-medium">Asesmen Sumatif Akhir Semester (ASAS) Ganjil 2026/2027</p>
+        </div>
+      </div>
+
+      <!-- Info Ringkas Ujian -->
+      <div class="grid grid-cols-3 border-b border-slate-100 bg-slate-50/70 text-center divide-x divide-slate-200/70">
+        <div class="p-3">
+          <p class="text-[11px] text-slate-400 uppercase font-semibold">Kelas / Fase</p>
+          <p class="text-xs sm:text-sm font-bold text-slate-700 mt-0.5">X / Fase E</p>
+        </div>
+        <div class="p-3">
+          <p class="text-[11px] text-slate-400 uppercase font-semibold">Jumlah Soal</p>
+          <p class="text-xs sm:text-sm font-bold text-slate-700 mt-0.5">25 Butir</p>
+        </div>
+        <div class="p-3">
+          <p class="text-[11px] text-slate-400 uppercase font-semibold">Alokasi Waktu</p>
+          <p class="text-xs sm:text-sm font-bold text-brand-700 mt-0.5">60 Menit</p>
+        </div>
+      </div>
+
+      <!-- Form Login -->
+      <div class="p-6 sm:p-8 space-y-5">
+        <!-- Status Koneksi Server -->
+        <div id="serverStatusBanner" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-100 text-xs text-slate-600">
+          <div class="flex items-center gap-2">
+            <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+            <span id="statusText">Menghubungkan ke database siswa...</span>
+          </div>
+          <button type="button" onclick="fetchInitialData()" class="text-brand-700 font-semibold hover:underline">Muat Ulang</button>
+        </div>
+
+        <!-- Pencarian & Pilihan Nama Siswa -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5">Cari & Pilih Nama Lengkap Siswa (Kelas X)</label>
+          <div class="relative mb-2">
+            <input 
+              type="text" 
+              id="studentSearchInput" 
+              placeholder="Ketik nama Anda untuk memfilter..." 
+              class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </div>
+          <select 
+            id="studentSelect" 
+            class="w-full px-3.5 py-3 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 font-medium text-slate-800 shadow-sm"
+          >
+            <option value="">-- Pilih Nama Siswa --</option>
+          </select>
+        </div>
+
+        <!-- Pilihan Mata Pelajaran -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5">Mata Pelajaran</label>
+          <select 
+            id="subjectSelect" 
+            class="w-full px-3.5 py-3 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 font-medium text-slate-800 shadow-sm"
+          >
+            <option value="">-- Pilih Mata Pelajaran --</option>
+          </select>
+        </div>
+
+        <!-- Tata Tertib Singkat -->
+        <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-3.5 text-xs text-amber-800 space-y-1">
+          <p class="font-bold flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+            Perhatian Sebelum Memulai:
+          </p>
+          <ul class="list-disc list-inside text-amber-700/90 space-y-0.5 pl-1">
+            <li>Berdoalah sebelum mengerjakan soal ujian.</li>
+            <li>Dilarang berpindah tab atau membuka aplikasi lain selama ujian berlangsung (pelanggaran tercatat otomatis).</li>
+            <li>Setiap peserta hanya dapat mengerjakan ujian <strong>1 kali</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- Tombol Mulai -->
+        <button 
+          type="button" 
+          id="startExamBtn"
+          onclick="handleStartExam()" 
+          class="w-full py-3.5 px-6 bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-lg shadow-brand-600/25 transition flex items-center justify-center gap-2 text-sm sm:text-base"
+        >
+          <span>Mulai Ujian Sekarang</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== VIEW 2: HALAMAN UJIAN AKTIF ==================== -->
+  <div id="examView" class="hidden flex-1 flex flex-col">
+    <!-- Top Sticky Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+        <!-- Identitas Sekolah & Mapel -->
+        <div class="flex items-center gap-3 min-w-0">
+          <img 
+            src="https://iili.io/Ce8iqts.png" 
+            alt="Logo" 
+            class="w-10 h-10 sm:w-11 sm:h-11 object-contain rounded-xl border border-slate-100 p-1 shrink-0 bg-white"
+            onerror="this.onerror=null; this.src='https://placehold.co/80x80/059669/ffffff?text=IT';"
+          />
+          <div class="min-w-0">
+            <h1 class="text-xs sm:text-sm font-extrabold text-slate-800 truncate">SMA ISLAM TERPADU AL ISHLAH (KELAS X)</h1>
+            <p class="text-[11px] sm:text-xs text-slate-500 truncate">
+              <span id="headerSubject" class="font-semibold text-brand-700">FISIKA</span> • <span id="headerStudentName" class="font-medium text-slate-700">Nama Siswa</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Timer & Tombol Daftar Soal Mobile -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <!-- Violation Badge -->
+          <div id="violationBadge" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 bg-red-50 border border-red-200 text-red-700 rounded-xl text-xs font-semibold" title="Jumlah pelanggaran pindah tab">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+            <span>Pelanggaran: <strong id="violationCountDisplay">0</strong></span>
+          </div>
+
+          <!-- Countdown Timer -->
+          <div id="timerBox" class="flex items-center gap-2 px-3 sm:px-4 py-2 bg-slate-900 text-white rounded-xl shadow-inner">
+            <svg class="w-4 h-4 text-brand-400 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span id="timerDisplay" class="font-mono font-bold text-sm sm:text-base tracking-wider">60:00</span>
+          </div>
+
+          <!-- Toggle Drawer Navigasi (Mobile) -->
+          <button 
+            type="button" 
+            onclick="toggleMobileNav()" 
+            class="lg:hidden p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition relative"
+            aria-label="Navigasi Nomor Soal"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      
+      <!-- Kolom Kiri: Area Soal (8 kolom di desktop) -->
+      <div class="lg:col-span-8 flex flex-col gap-5">
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
+          <!-- Header Kartu Soal -->
+          <div class="bg-slate-50 px-5 sm:px-7 py-4 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="px-3.5 py-1.5 bg-brand-600 text-white font-bold text-sm rounded-xl shadow-sm">
+                Soal No. <span id="currentQuestionNum">1</span>
+              </span>
+              <span id="questionTypeBadge" class="px-3 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200/70 font-semibold text-xs rounded-lg">
+                Pilihan Ganda
+              </span>
+            </div>
+            <div class="text-xs text-slate-500 font-medium">
+              Terjawab: <strong id="answeredProgressText" class="text-slate-800">0 / 25</strong>
+            </div>
+          </div>
+
+          <!-- Isi Pertanyaan & Opsi Jawaban -->
+          <div id="questionContainer" class="p-5 sm:p-7 space-y-6">
+            <!-- Konten soal dirender dinamis oleh JavaScript -->
+          </div>
+
+          <!-- Footer Navigasi Bawah Kartu Soal -->
+          <div class="bg-slate-50 px-5 sm:px-7 py-4 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+            <button 
+              type="button" 
+              id="prevBtn" 
+              onclick="navigateQuestion(-1)" 
+              class="px-4 py-2.5 bg-white border border-slate-300 hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-semibold text-sm rounded-xl transition flex items-center gap-1.5 shadow-sm"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+              <span>Sebelumnya</span>
+            </button>
+
+            <!-- Tombol Ragu-ragu -->
+            <button 
+              type="button" 
+              id="doubtBtn" 
+              onclick="toggleDoubt()" 
+              class="px-4 py-2.5 bg-amber-50 border border-amber-300 hover:bg-amber-100 text-amber-800 font-semibold text-sm rounded-xl transition flex items-center gap-2 shadow-sm"
+            >
+              <span id="doubtCheckboxIcon" class="w-4 h-4 rounded border border-amber-500 flex items-center justify-center bg-white"></span>
+              <span>Ragu-ragu</span>
+            </button>
+
+            <button 
+              type="button" 
+              id="nextBtn" 
+              onclick="navigateQuestion(1)" 
+              class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm rounded-xl transition flex items-center gap-1.5 shadow-sm"
+            >
+              <span>Selanjutnya</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Panel Navigasi Nomor Soal (4 kolom di desktop, Drawer di mobile) -->
+      <aside id="navPanelBackdrop" onclick="if(event.target===this) toggleMobileNav()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden lg:static lg:block lg:bg-transparent lg:backdrop-blur-none lg:col-span-4">
+        <div class="bg-white h-full max-w-xs ml-auto lg:max-w-none lg:h-auto lg:rounded-3xl shadow-xl lg:shadow-sm border-l lg:border border-slate-200/80 p-5 sm:p-6 flex flex-col justify-between lg:sticky lg:top-24">
+          <div>
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+              <h2 class="font-bold text-slate-800 text-base">Navigasi Nomor Soal</h2>
+              <button type="button" onclick="toggleMobileNav()" class="lg:hidden p-1.5 text-slate-400 hover:text-slate-700 rounded-lg">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+              </button>
+            </div>
+
+            <!-- Keterangan Warna -->
+            <div class="grid grid-cols-3 gap-2 my-4 text-[11px] font-medium text-slate-600">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block shrink-0"></span>
+                <span>Terjawab</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block shrink-0"></span>
+                <span>Ragu-ragu</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded bg-slate-200 inline-block shrink-0"></span>
+                <span>Kosong</span>
+              </div>
+            </div>
+
+            <!-- Grid Nomor Soal -->
+            <div id="questionNavGrid" class="grid grid-cols-5 gap-2 max-h-[50vh] overflow-y-auto pr-1 py-1">
+              <!-- Nomor soal 1-25 dirender via JS -->
+            </div>
+          </div>
+
+          <!-- Tombol Kumpulkan Ujian -->
+          <div class="pt-5 mt-5 border-t border-slate-100">
+            <button 
+              type="button" 
+              onclick="confirmSubmitExam()" 
+              class="w-full py-3.5 px-4 bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-bold text-sm rounded-xl shadow-md transition flex items-center justify-center gap-2"
+            >
+              <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span>Kumpulkan Ujian</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- ==================== VIEW 3: BUKTI SELESAI UJIAN ==================== -->
+  <main id="finishView" class="hidden flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-lg bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden text-center p-6 sm:p-10">
+      <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-5 shadow-inner">
+        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+        </svg>
+      </div>
+      
+      <span class="px-3.5 py-1 bg-emerald-50 text-emerald-700 font-bold text-xs rounded-full uppercase tracking-wider">
+        Terkirim ke Server Sekolah
+      </span>
+      <h2 class="text-2xl font-extrabold text-slate-900 mt-3">Ujian Berhasil Dikumpulkan!</h2>
+      <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+        Alhamdulillah, jawaban Anda telah berhasil disimpan secara permanen ke dalam sistem rekapitulasi nilai <strong>SMA Islam Terpadu Al Ishlah</strong>.
+      </p>
+
+      <!-- Kartu Bukti Peserta -->
+      <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-5 mt-6 text-left space-y-3 text-sm">
+        <div class="flex justify-between border-b border-slate-200/70 pb-2">
+          <span class="text-slate-500">Nama Peserta</span>
+          <span id="receiptName" class="font-bold text-slate-800 text-right">-</span>
+        </div>
+        <div class="flex justify-between border-b border-slate-200/70 pb-2">
+          <span class="text-slate-500">Kelas / Fase</span>
+          <span class="font-semibold text-slate-700 text-right">Kelas X / Fase E</span>
+        </div>
+        <div class="flex justify-between border-b border-slate-200/70 pb-2">
+          <span class="text-slate-500">Mata Pelajaran</span>
+          <span id="receiptSubject" class="font-bold text-brand-700 text-right">-</span>
+        </div>
+        <div class="flex justify-between border-b border-slate-200/70 pb-2">
+          <span class="text-slate-500">Asesmen</span>
+          <span class="font-semibold text-slate-700 text-right">ASAS Ganjil 2026/2027</span>
+        </div>
+        <div class="flex justify-between border-b border-slate-200/70 pb-2">
+          <span class="text-slate-500">Waktu Selesai</span>
+          <span id="receiptTimestamp" class="font-semibold text-slate-700 text-right">-</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">Durasi Pengerjaan</span>
+          <span id="receiptDuration" class="font-semibold text-slate-700 text-right">-</span>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-400 mt-6">
+        Silakan tutup halaman ini atau laporkan kepada pengawas ruang ujian.
+      </p>
+    </div>
+  </main>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    /**
+     * KONFIGURASI BACKEND GOOGLE APPS SCRIPT
+     * Ganti konstanta di bawah dengan URL Web App Google Apps Script untuk Kelas X.
+     */
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbwIb61vuos16Fv4r3N9kQg9tDSa0vvDMBhIEHJ90U9gIgbtzRGV2fgHTR37onYEZkC3Zw/exec";
+
+    // Konstanta Identitas Ujian Kelas X
+    const EXAM_CONFIG = {
+      school: "SMA ISLAM TERPADU AL ISHLAH",
+      assessment: "Asesmen Sumatif Akhir Semester (ASAS) Ganjil 2026/2027",
+      grade: "Kelas X/ Fase E",
+      defaultSubject: "FISIKA",
+      durationMinutes: 60
+    };
+
+    // Daftar Siswa Default Kelas X (Sesuai daftar nama yang diberikan)
+    const DEFAULT_STUDENTS_X = [
+      "Ahmad Hafiz Khairy Rizqiandra",
+      "Alif Satria Prayoga",
+      "Almairah Zivanna Sadat",
+      "Anaya Kalila Az-Zahra Mohune",
+      "Anugrah Rilan Pratama Inaku",
+      "Azharani Nur Ramadhani",
+      "Azzam Wildanum Mukhalladun",
+      "Mawaddah Alamri",
+      "Mirza Aiman Rahim",
+      "Mohamad Syathir Alzaqi Lahati",
+      "Muh Fatnun Syamil Musa",
+      "Muh Kaysan Ali Rahman",
+      "Nadhif Asraf Iqbal",
+      "Queenzha Olii",
+      "Rif'Ah Karimah Badja",
+      "Shofiyyah N.B Mahadjani",
+      "Siti Masrurah Usman",
+      "Zhofirah Agniyah K. Daud",
+      "Zistri Af Idaini"
+    ];
+
+    /**
+     * BANK SOAL LENGKAP (25 BUTIR SOAL DARI NASKAH ASAS FISIKA KELAS X 2026)
+     * - 'pg'  : Pilihan Ganda Tunggal (Radio Button)
+     * - 'pgk' : Pilihan Ganda Kompleks (Checkbox Multi-Jawaban)
+     * - 'bs'  : Benar / Salah (Tabel Pernyataan)
+     */
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        type: 'pgk',
+        materi: 'Hakikat Fisika, Besaran, dan Pengukurannya',
+        text: `Dalam kegiatan praktikum Fisika di laboratorium, pengukuran merupakan langkah dasar yang sangat penting untuk memperoleh data kuantitatif dari suatu objek. Setiap besaran fisika memerlukan alat ukur yang spesifik agar hasil pengukurannya akurat dan sesuai dengan satuan yang ditetapkan. Perhatikan gambar berikut.<br><br>Berdasarkan gambar di atas, manakah pernyataan yang tepat mengenai identitas serta fungsi alat ukur tersebut? (Pilih lebih dari satu jawaban yang benar)`,
+        svgDiagram: `
+          <div class="my-4 p-4 bg-slate-50 border border-slate-200 rounded-2xl flex justify-center">
+            <svg viewBox="0 0 540 190" class="w-full max-w-lg h-auto" xmlns="http://www.w3.org/2000/svg">
+              <!-- Mistar Utuh (Atas) -->
+              <rect x="20" y="15" width="500" height="42" rx="3" fill="#cbd5e1" stroke="#334155" stroke-width="1.8"/>
+              <g stroke="#0f172a" stroke-width="1">
+                <line x1="35" y1="15" x2="35" y2="32"/>
+                <text x="35" y="45" font-family="Inter, sans-serif" font-size="9" font-weight="600" text-anchor="middle">0 cm</text>
+                <line x1="82" y1="15" x2="82" y2="32"/><text x="82" y="45" font-family="Inter, sans-serif" font-size="9" text-anchor="middle">1</text>
+                <line x1="129" y1="15" x2="129" y2="32"/><text x="129" y="45" font-family="Inter, sans-serif" font-size="9" text-anchor="middle">2</text>
+                <line x1="176" y1="15" x2="176" y2="32"/><text x="176" y="45" font-family="Inter, sans-serif" font-size="9" text-anchor="middle">3</text>
+                <line x1="223" y1="15" x2="223" y2="32"/><text x="223" y="45" font-family="Inter, sans-serif" font-size="9" text-anchor="middle">4</text>
+                <line x1="270" y1="15" x2="270" y2="32"/><text x="270" y="45" font-family="Inter, sans-serif" font-size="9" text-anchor="middle">5</text>
+                <line x1="317" y1="15" x2="317" y2="32"/><text x="317" y="45" font-family="Inter, sans-serif" font-size="9" text-anchor="middle">6</text>
+                <line x1="364" y1="15" x2="364" y2="32"/><text x="364" y="45" font-family="Inter, sans-serif" font-size="9" text-anchor="middle">7</text>
+                <line x1="411" y1="15" x2="411" y2="32"/><text x="411" y="45" font-family="Inter, sans-serif" font-size="9" text-anchor="middle">8</text>
+                <line x1="458" y1="15" x2="458" y2="32"/><text x="458" y="45" font-family="Inter, sans-serif" font-size="9" text-anchor="middle">9</text>
+                <line x1="505" y1="15" x2="505" y2="32"/><text x="505" y="45" font-family="Inter, sans-serif" font-size="9" text-anchor="middle">30</text>
+              </g>
+              <!-- Sub-skala mm -->
+              <line x1="35" y1="21" x2="505" y2="21" stroke="#334155" stroke-width="5" stroke-dasharray="1 3.7"/>
+
+              <!-- Mistar Patah (Tengah) -->
+              <polygon points="20,76 165,76 173,88 163,102 175,118 20,118" fill="#cbd5e1" stroke="#334155" stroke-width="1.8"/>
+              <line x1="35" y1="82" x2="164" y2="82" stroke="#334155" stroke-width="5" stroke-dasharray="1 3.7"/>
+              <text x="35" y="106" font-family="Inter, sans-serif" font-size="9" font-weight="600" text-anchor="middle">0 cm</text>
+              <text x="82" y="106" font-family="Inter, sans-serif" font-size="9" text-anchor="middle">1</text>
+              <text x="129" y="106" font-family="Inter, sans-serif" font-size="9" text-anchor="middle">2</text>
+
+              <polygon points="182,76 340,76 340,118 192,118 180,102 190,88" fill="#cbd5e1" stroke="#334155" stroke-width="1.8"/>
+              <line x1="186" y1="82" x2="328" y2="82" stroke="#334155" stroke-width="5" stroke-dasharray="1 3.7"/>
+              <text x="230" y="106" font-family="Inter, sans-serif" font-size="9" text-anchor="middle">28</text>
+              <text x="278" y="106" font-family="Inter, sans-serif" font-size="9" text-anchor="middle">29</text>
+              <text x="325" y="106" font-family="Inter, sans-serif" font-size="9" text-anchor="middle">30</text>
+
+              <!-- Mistar Skala Ganda (Bawah) -->
+              <rect x="20" y="136" width="500" height="42" rx="3" fill="#cbd5e1" stroke="#334155" stroke-width="1.8"/>
+              <line x1="35" y1="142" x2="505" y2="142" stroke="#334155" stroke-width="5" stroke-dasharray="1 3.7"/>
+              <line x1="35" y1="172" x2="505" y2="172" stroke="#334155" stroke-width="5" stroke-dasharray="1 3.7"/>
+              <text x="35" y="160" font-family="Inter, sans-serif" font-size="9" font-weight="600" text-anchor="middle">0 cm</text>
+              <text x="82" y="160" font-family="Inter, sans-serif" font-size="9" text-anchor="middle">1</text>
+              <text x="129" y="160" font-family="Inter, sans-serif" font-size="9" text-anchor="middle">2</text>
+              <text x="176" y="160" font-family="Inter, sans-serif" font-size="9" text-anchor="middle">3</text>
+              <text x="223" y="160" font-family="Inter, sans-serif" font-size="9" text-anchor="middle">4</text>
+              <text x="270" y="160" font-family="Inter, sans-serif" font-size="9" text-anchor="middle">5</text>
+              <text x="317" y="160" font-family="Inter, sans-serif" font-size="9" text-anchor="middle">6</text>
+              <text x="364" y="160" font-family="Inter, sans-serif" font-size="9" text-anchor="middle">7</text>
+              <text x="411" y="160" font-family="Inter, sans-serif" font-size="9" text-anchor="middle">8</text>
+              <text x="458" y="160" font-family="Inter, sans-serif" font-size="9" text-anchor="middle">9</text>
+              <text x="505" y="160" font-family="Inter, sans-serif" font-size="9" text-anchor="middle">30</text>
+            </svg>
+          </div>
+        `,
+        options: [
+          { key: 'A', text: 'Nama alat ukur pada gambar adalah mistar.' },
+          { key: 'B', text: 'Alat tersebut digunakan untuk mengukur besaran pokok panjang.' },
+          { key: 'C', text: 'Alat tersebut digunakan untuk mengukur besaran massa benda.' },
+          { key: 'D', text: 'Skala terkecil yang dimiliki oleh alat ukur tersebut adalah 1 mm (0,1 cm).' },
+          { key: 'E', text: 'Memiliki skala Utama dan skala Nonius.' }
+        ],
+        answer: ['A', 'B', 'D']
+      },
+      {
+        id: 2,
+        type: 'pgk',
+        materi: 'Hakikat Fisika, Besaran, dan Pengukurannya',
+        text: `Seorang teknisi hendak mengukur diameter luar sebuah baut, diameter dalam sebuah cincin logam, serta kedalaman lubang kecil pada komponen mesin dengan tingkat ketelitian hingga 0,1 mm (0,01 cm). Untuk keperluan tersebut, ia menggunakan alat ukur yang tampak pada gambar berikut!<br><br>Berdasarkan narasi dan gambar alat ukur di atas, manakah pernyataan yang tepat untuk menjelaskan karakteristik alat ukur tersebut? (Pilih lebih dari satu jawaban yang benar)`,
+        svgDiagram: `
+          <div class="my-4 p-4 bg-slate-50 border border-slate-200 rounded-2xl flex justify-center">
+            <svg viewBox="0 0 480 185" class="w-full max-w-md h-auto" xmlns="http://www.w3.org/2000/svg">
+              <!-- Batang Utama Jangka Sorong -->
+              <rect x="75" y="65" width="350" height="24" rx="2" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+              <!-- Tangkai Ukur Kedalaman -->
+              <rect x="425" y="74" width="38" height="6" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+              <!-- Rahang Tetap Bawah & Atas -->
+              <polygon points="75,65 75,155 56,135 56,65" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+              <polygon points="75,65 75,22 62,38 62,65" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+              <!-- Rahang Sorong (Geser) -->
+              <rect x="115" y="60" width="95" height="36" rx="2" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+              <polygon points="115,96 115,155 134,135 134,96" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+              <polygon points="115,60 115,22 128,38 128,60" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+              <!-- Sekrup Pengunci -->
+              <rect x="155" y="48" width="14" height="12" fill="#64748b" stroke="#1e293b" stroke-width="1.5"/>
+              <rect x="150" y="42" width="24" height="6" rx="1" fill="#475569" stroke="#1e293b" stroke-width="1.5"/>
+              <!-- Skala Utama & Nonius -->
+              <line x1="85" y1="74" x2="410" y2="74" stroke="#0f172a" stroke-width="5" stroke-dasharray="1.2 4.5"/>
+              <line x1="122" y1="88" x2="195" y2="88" stroke="#059669" stroke-width="5" stroke-dasharray="1.2 4"/>
+              <text x="265" y="122" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#334155">Jangka Sorong (NST = 0,1 mm)</text>
+            </svg>
+          </div>
+        `,
+        options: [
+          { key: 'A', text: 'Rahang tetap bawah dan rahang sorong bawah digunakan untuk menjepit serta mengukur diameter luar atau ketebalan suatu benda.' },
+          { key: 'B', text: 'Rahang tetap atas dan rahang sorong atas digunakan untuk mengukur diameter dalam suatu benda berongga, seperti cincin atau pipa.' },
+          { key: 'C', text: 'Alat ukur tersebut memiliki tingkat ketelitian yang lebih rendah dibandingkan mistar sehingga kurang tepat digunakan untuk komponen mesin berukuran kecil.' },
+          { key: 'D', text: 'Tangkai ukur kedalaman yang berada di ujung kanan alat tidak memiliki fungsi hanya digunakan untuk memegang jangka sorong saja.' },
+          { key: 'E', text: 'Tombol kunci pada bagian atas berfungsi untuk menahan rahang sorong agar tidak bergeser saat hasil pengukuran pada skala utama dan skala nonius dibaca.' }
+        ],
+        answer: ['A', 'B', 'E']
+      },
+      {
+        id: 3,
+        type: 'pgk',
+        materi: 'Hakikat Fisika, Besaran, dan Pengukurannya',
+        text: `Dalam Islam, kejujuran dalam menakar dan menimbang barang dagangan merupakan prinsip utama agar transaksi bernilai berkah dan terhindar dari kecurangan yang merugikan pembeli, sebagaimana peringatan Allah SWT dalam QS. Al-Mutaffifin ayat 1–3 tentang larangan mengurangi takaran dan timbangan. Sebagai wujud bakti kepada orang tua sekaligus mengamalkan nilai kejujuran dalam bermuamalah, Nisma membantu ibunya berjualan bumbu dapur dan sayuran di Pasar Minggu. Seorang pelanggan datang dan ingin membeli cabai rawit sebanyak 2 kilogram. Di lapak dagangannya, ibu Nisma menyimpan beberapa jenis alat ukur massa yang digunakan untuk kebutuhan barang dagangan yang berbeda-beda, mulai dari rempah-rempah hingga karung beras berukuran besar.<br><br>Agar proses penimbangan cabai rawit berjalan cepat, akurat, serta tidak merusak alat ukur akibat kelebihan beban (<em>overload</em>), alat ukur manakah yang tepat digunakan oleh Nisma? (Pilih lebih dari satu jawaban yang benar)`,
+        options: [
+          { key: 'A', text: 'Timbangan digital duduk meja dengan batas ukur maksimal 10 kg dan ketelitian 1 gram.' },
+          { key: 'B', text: 'Neraca Ohaus tiga lengan dengan kapasitas maksimal 311 gram dan ketelitian 0,01 gram.' },
+          { key: 'C', text: 'Timbangan pegas gantung kapasitas 5 kg dengan skala terkecil 100 gram.' },
+          { key: 'D', text: 'Timbangan jarum duduk (timbangan meja/kodok berjarum) dengan kapasitas maksimal 5 kg dan skala terkecil 20 gram.' },
+          { key: 'E', text: 'Timbangan badan digital dengan kapasitas maksimal 150 kg dan skala terkecil 0,1 kg (100 gram).' }
+        ],
+        answer: ['A', 'C', 'D']
+      },
+      {
+        id: 4,
+        type: 'pgk',
+        materi: 'Hakikat Fisika, Besaran, dan Pengukurannya',
+        text: `Cahaya merupakan salah satu nikmat besar dari Allah SWT yang memudahkan manusia beraktivitas dan menuntut ilmu, sebagaimana perumpamaan cahaya dalam Al-Qur'an (QS. An-Nur: 35). Untuk mensyukuri nikmat tersebut melalui pengembangan ilmu pengetahuan sekaligus mengamalkan sifat amanah dan ketelitian dalam mengukur (QS. Al-Isra: 35), sekelompok siswa kelas X melakukan pengamatan terhadap sebuah lampu pijar yang dinyalakan di dalam ruangan tertutup. Mereka mencatat beberapa data hasil pengukuran selama percobaan:<br>
+        • Panjang kawat filamen lampu mencapai 5 cm<br>
+        • Massa bola lampu sebesar 40 gram<br>
+        • Waktu menyala lampu diamati selama 10 menit<br>
+        • Suhu permukaan kaca lampu meningkat hingga 65 derajat Celcius<br>
+        • Kuat arus listrik yang mengalir terukur sebesar 0,5 Ampere<br>
+        • Intensitas cahaya lampu tercatat sebesar 120 Kandela<br>
+        • Gas pengisi di dalam tabung lampu diperkirakan berjumlah 0,02 mol<br><br>
+        Berdasarkan narasi hasil pengamatan di atas, manakah pasangan besaran pokok beserta satuan Sistem Internasional (SI) yang tepat? (Pilih lebih dari satu jawaban yang benar)`,
+        options: [
+          { key: 'A', text: 'Panjang — meter (m)' },
+          { key: 'B', text: 'Massa — gram (g)' },
+          { key: 'C', text: 'Suhu — Kelvin (K)' },
+          { key: 'D', text: 'Kuat arus listrik — Ampere (A)' },
+          { key: 'E', text: 'Intensitas cahaya — Watt (W)' }
+        ],
+        answer: ['A', 'C', 'D']
+      },
+      {
+        id: 5,
+        type: 'pgk',
+        materi: 'Hakikat Fisika, Besaran, dan Pengukurannya',
+        text: `Dalam kegiatan praktikum Fisika di laboratorium, sekelompok siswa kelas X melakukan pengukuran dimensi bidang datar terhadap tiga jenis benda yang berbeda menggunakan alat ukur yang disesuaikan dengan ukuran masing-masing benda. Data hasil pengukuran panjang dan lebar ketiga benda tersebut dicatat dalam tabel berikut:
+        <div class="overflow-x-auto my-3 border border-slate-200 rounded-xl">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse">
+            <thead class="bg-slate-100 text-slate-700">
+              <tr>
+                <th class="p-2.5 border-b">No</th>
+                <th class="p-2.5 border-b">Jenis Benda</th>
+                <th class="p-2.5 border-b">Alat Ukur</th>
+                <th class="p-2.5 border-b">Panjang (p)</th>
+                <th class="p-2.5 border-b">Lebar (l)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr><td class="p-2.5">1</td><td class="p-2.5">Papan Tulis Kelas</td><td class="p-2.5">Meteran Gulung</td><td class="p-2.5">240 cm</td><td class="p-2.5">120 cm</td></tr>
+              <tr><td class="p-2.5">2</td><td class="p-2.5">Buku Paket Fisika</td><td class="p-2.5">Mistar Plastik</td><td class="p-2.5">250 mm</td><td class="p-2.5">175 mm</td></tr>
+              <tr><td class="p-2.5">3</td><td class="p-2.5">Cincin</td><td class="p-2.5">Jangka Sorong</td><td class="p-2.5">4,50 cm</td><td class="p-2.5">2,00 cm</td></tr>
+            </tbody>
+          </table>
+        </div>
+        Guru meminta kelompok tersebut menyusun laporan praktikum menggunakan standar Sistem Internasional (SI) serta menganalisis karakteristik besaran dari data yang diperoleh sebelum menghitung luas masing-masing permukaan benda. Manakah hasil analisis berikut yang tepat? (Pilih lebih dari satu jawaban yang benar)`,
+        options: [
+          { key: 'A', text: 'Pada tabel hasil pengukuran tersebut, dimensi panjang (p) termasuk ke dalam kelompok besaran pokok, sedangkan dimensi lebar (l) termasuk ke dalam kelompok besaran turunan karena nilainya selalu lebih kecil daripada ukuran panjang benda.' },
+          { key: 'B', text: 'Meskipun menggunakan tiga alat ukur berbeda dan menghasilkan satuan awal yang beragam (cm dan mm), besaran panjang dan lebar pada ketiga benda tersebut termasuk ke dalam satu jenis besaran pokok yang sama, yaitu panjang.' },
+          { key: 'C', text: 'Agar sesuai dengan satuan Sistem Internasional (SI), hasil pengukuran panjang dan lebar buku paket Fisika harus dikonversi menjadi 0,25 m dan 0,175 m.' },
+          { key: 'D', text: 'Karena cincin diukur menggunakan jangka sorong yang memiliki ketelitian lebih tinggi dibandingkan mistar dan meteran gulung, maka satuan SI untuk dimensi pelat logam tersebut ditetapkan dalam milimeter (mm), bukan meter (m).' },
+          { key: 'E', text: 'Hasil perhitungan luas permukaan papan tulis kelas adalah 2,88 m<sup>2</sup>.' }
+        ],
+        answer: ['B', 'C', 'E']
+      },
+      {
+        id: 6,
+        type: 'bs',
+        materi: 'Hakikat Fisika, Besaran, dan Pengukurannya',
+        text: `Dalam sebuah proyek, kelas X merancang prototipe lampu taman bertenaga surya. Selama proses pengujian, mereka mencatat lima besaran fisis utama sistem kelistrikan dan termal rangkaian ke dalam tabel pengamatan berikut:
+        <div class="overflow-x-auto my-3 border border-slate-200 rounded-xl">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse">
+            <thead class="bg-slate-100 text-slate-700">
+              <tr>
+                <th class="p-2.5 border-b">No</th>
+                <th class="p-2.5 border-b">Parameter Pengamatan</th>
+                <th class="p-2.5 border-b">Simbol</th>
+                <th class="p-2.5 border-b">Hasil</th>
+                <th class="p-2.5 border-b">Satuan SI</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr><td class="p-2.5">1</td><td class="p-2.5">Panjang kabel penghantar</td><td class="p-2.5">l</td><td class="p-2.5">1,5</td><td class="p-2.5">Meter (m)</td></tr>
+              <tr><td class="p-2.5">2</td><td class="p-2.5">Massa panel surya mini</td><td class="p-2.5">M</td><td class="p-2.5">0,4</td><td class="p-2.5">Kilogram (kg)</td></tr>
+              <tr><td class="p-2.5">3</td><td class="p-2.5">Lama waktu penyinaran lampu</td><td class="p-2.5">T</td><td class="p-2.5">600</td><td class="p-2.5">sekon (s)</td></tr>
+              <tr><td class="p-2.5">4</td><td class="p-2.5">Kuat arus pengisian baterai</td><td class="p-2.5">I</td><td class="p-2.5">0,8</td><td class="p-2.5">Ampere (A)</td></tr>
+              <tr><td class="p-2.5">5</td><td class="p-2.5">Suhu permukaan panel surya</td><td class="p-2.5">T</td><td class="p-2.5">315</td><td class="p-2.5">Kelvin (K)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        Berdasarkan tabel pengamatan di atas, tentukan apakah setiap pernyataan berikut <strong>Benar</strong> atau <strong>Salah</strong>!`,
+        statements: [
+          { key: 'A', text: 'Lambang dimensi untuk parameter panjang kabel (l), massa panel (m), dan waktu penyinaran (t) secara berturut-turut dituliskan sebagai L, M, dan T.' },
+          { key: 'B', text: 'Jika panjang kabel penghantar (1,5 m) disambung dengan kabel tambahan sepanjang 0,5 m, maka hasil penjumlahan kedua besaran panjang tersebut memiliki dimensi L<sup>2</sup> karena melibatkan dua buah pengukuran besaran pokok panjang.' },
+          { key: 'C', text: 'Pada tabel pengamatan di atas, parameter nomor 5 menggunakan simbol besaran T (suhu), sehingga lambang dimensinya identik dengan parameter nomor 3 (waktu), yaitu T.' }
+        ],
+        answer: { A: 'B', B: 'S', C: 'B' }
+      },
+      {
+        id: 7,
+        type: 'bs',
+        materi: 'Hakikat Fisika, Besaran, dan Pengukurannya',
+        text: `Allah SWT berfirman dalam QS. Al-Qamar ayat 49: <em>"Sesungguhnya Kami menciptakan segala sesuatu menurut ukuran."</em> Ayat ini mengingatkan bahwa alam semesta diciptakan dengan keteraturan dan ketetapan ukuran yang presisi. Perhatikan tabel ringkasan hasil pengamatan besaran pokok yang disusun dengan teliti oleh salah satu kelompok berikut ini!
+        <div class="overflow-x-auto my-3 border border-slate-200 rounded-xl">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse">
+            <thead class="bg-slate-100 text-slate-700">
+              <tr>
+                <th class="p-2.5 border-b">No</th>
+                <th class="p-2.5 border-b">Besaran Pokok</th>
+                <th class="p-2.5 border-b">Satuan Sistem Internasional (SI)</th>
+                <th class="p-2.5 border-b">Lambang Dimensi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr><td class="p-2.5">1</td><td class="p-2.5">Panjang</td><td class="p-2.5">Meter (m)</td><td class="p-2.5">L</td></tr>
+              <tr><td class="p-2.5">2</td><td class="p-2.5">Massa</td><td class="p-2.5">Kilogram (kg)</td><td class="p-2.5">M</td></tr>
+              <tr><td class="p-2.5">3</td><td class="p-2.5">Waktu</td><td class="p-2.5">Sekon (s)</td><td class="p-2.5">T</td></tr>
+              <tr><td class="p-2.5">4</td><td class="p-2.5">Kuat Arus Listrik</td><td class="p-2.5">Ampere (A)</td><td class="p-2.5">I</td></tr>
+              <tr><td class="p-2.5">5</td><td class="p-2.5">Suhu</td><td class="p-2.5">Kelvin (K)</td><td class="p-2.5">&theta;</td></tr>
+            </tbody>
+          </table>
+        </div>
+        Berdasarkan narasi dan tabel pengamatan di atas, tentukan apakah setiap pernyataan berikut <strong>Benar</strong> atau <strong>Salah</strong>!`,
+        statements: [
+          { key: 'A', text: 'Lambang dimensi L, M, dan T secara berturut-turut digunakan untuk menyatakan besaran pokok panjang, massa, dan waktu.' },
+          { key: 'B', text: 'Besaran pokok suhu memiliki satuan Sistem Internasional kelvin (K) dengan lambang dimensi yang dituliskan sebagai &theta;.' },
+          { key: 'C', text: 'Penulisan lambang dimensi untuk besaran waktu dan suhu menggunakan simbol yang sama, yaitu T, karena keduanya sama-sama diawali huruf T dalam bahasa Inggris (Time dan Temperature).' }
+        ],
+        answer: { A: 'B', B: 'B', C: 'S' }
+      },
+      {
+        id: 8,
+        type: 'bs',
+        materi: 'Hakikat Fisika, Besaran, dan Pengukurannya',
+        text: `Sebagai wujud tadabbur (merenungi kebesaran ciptaan Allah) sekaligus rasa syukur atas akal yang dikaruniakan kepada manusia untuk mengembangkan ilmu pengetahuan, Ana dan Ani membaca artikel mengenai perkembangan teknologi mikroprosesor komputer dan eksplorasi tata surya. Dalam artikel tersebut disebutkan bahwa jarak rata-rata antara Bumi dan Matahari mencapai sekitar 150.000.000.000 meter, sedangkan diameter satu buah transistor pada chip prosesor modern hanya berukuran 0,000000005 meter. Untuk mempermudah penulisan bilangan yang sangat besar maupun sangat kecil sekaligus menunjukkan jumlah angka pentingnya secara jelas, ilmuwan Fisika menggunakan aturan baku notasi ilmiah.<br><br>Berdasarkan narasi di atas, tentukan apakah setiap pernyataan berikut <strong>Benar</strong> atau <strong>Salah</strong>!`,
+        statements: [
+          { key: 'A', text: 'Jarak rata-rata antara Bumi dan Matahari jika dituliskan dalam bentuk notasi ilmiah baku adalah 1,5 &times; 10<sup>11</sup> meter.' },
+          { key: 'B', text: 'Pada bilangan desimal yang sangat kecil seperti diameter transistor (0,000000005 meter), pangkat bilangan sepuluh dalam notasi ilmiahnya selalu bernilai positif.' },
+          { key: 'C', text: 'Ukuran diameter satu buah transistor pada chip prosesor jika dituliskan dalam bentuk notasi ilmiah baku adalah 5 &times; 10<sup>-9</sup> meter.' }
+        ],
+        answer: { A: 'B', B: 'S', C: 'B' }
+      },
+      {
+        id: 9,
+        type: 'bs',
+        materi: 'Hakikat Fisika, Besaran, dan Pengukurannya',
+        text: `Dalam Islam, mencari kebenaran ilmiah sejalan dengan perintah untuk melakukan <em>tabayyun</em>—yakni meneliti, memverifikasi, dan menguji suatu informasi secara cermat sebelum mengambil keputusan (QS. Al-Hujurat: 6)—serta menjunjung tinggi sifat amanah agar hasil penelitian jujur dan tidak direkayasa. Dalam metode ilmiah, merancang dan melakukan eksperimen harus mengikuti tahapan yang terstruktur agar data yang diperoleh valid dan dapat dipertanggungjawabkan.<br><br>Berdasarkan narasi di atas, tentukan apakah setiap pernyataan berikut <strong>Benar</strong> atau <strong>Salah</strong>!`,
+        statements: [
+          { key: 'A', text: 'Tahap menganalisis data dilakukan sebelum menentukan variabel penelitian dan setelah mengumpulkan data.' },
+          { key: 'B', text: 'Mengidentifikasi variabel bebas, terikat, dan kontrol dilakukan bersamaan saat peneliti menarik kesimpulan.' },
+          { key: 'C', text: 'Membuat rancangan percobaan dilakukan setelah hipotesis ditentukan dan sebelum eksperimen dijalankan.' }
+        ],
+        answer: { A: 'S', B: 'S', C: 'B' }
+      },
+      {
+        id: 10,
+        type: 'bs',
+        materi: 'Hakikat Fisika, Besaran, dan Pengukurannya',
+        text: `Sebagaimana dijelaskan dalam Al-Qur'an bahwa segala sesuatu di alam semesta telah diciptakan dengan ukuran dan ketetapan yang presisi (<em>qadar</em>). Ketepatan ukuran tersebut tercermin dalam ilmu Fisika melalui analisis dimensional yang memastikan konsistensi penyusunan setiap besaran turunan dari besaran-besaran pokoknya. Dalam kegiatan praktikum Fisika di madrasah, sekelompok siswa kelas X menguji efisiensi kerja panel surya dalam menghasilkan daya listrik (P), yang secara fisis didefinisikan sebagai besar usaha yang dilakukan setiap satuan waktu (P = W/t). Untuk menguji ketelitian analisis matematis mereka, guru memberikan formula dimensi daya dalam bentuk [M]<sup>a</sup>[L]<sup>b</sup>[T]<sup>c</sup> dan meminta siswa mengevaluasi nilai dari persamaan 5a + 2b - 6c.<br><br>Berdasarkan narasi di atas, pilihlah jawaban <strong>Benar</strong> atau <strong>Salah</strong> untuk setiap pernyataan berikut!`,
+        statements: [
+          { key: 'A', text: 'Formula dimensi besaran daya memiliki nilai pangkat dimensi pokok secara berturut-turut a = -3, b = 1, dan c = 2.' },
+          { key: 'B', text: 'Formula dimensi besaran daya memiliki nilai pangkat dimensi pokok secara berturut-turut a = 1, b = 2, dan c = -3.' },
+          { key: 'C', text: 'Apabila nilai pangkat dimensi daya disubstitusikan ke dalam persamaan 5a + 2b - 6c, maka hasil perhitungan akhirnya adalah 27.' }
+        ],
+        answer: { A: 'S', B: 'B', C: 'B' }
+      },
+      {
+        id: 11,
+        type: 'pg',
+        materi: 'Hakikat Fisika, Besaran, dan Pengukurannya',
+        text: `Alam semesta menyimpan begitu banyak rahasia dan keteraturan melalui berbagai gejala serta fenomena yang terjadi di sekitar kita setiap harinya—mulai dari peredaran benda-benda langit pada orbitnya, jatuhnya buah ke permukaan bumi, hingga perambatan cahaya matahari yang menghangatkan kehidupan. Keindahan, keseimbangan, dan presisi keteraturan <em>sunnatullah</em> ini merupakan salah satu bukti nyata dari kebesaran serta kekuasaan Allah SWT yang mendorong manusia untuk senantiasa bertafakur dan menuntut ilmu.<br><br>Cabang ilmu pengetahuan alam yang secara khusus mempelajari tentang gejala dan fenomena alam serta sifat-sifat benda di sekitar kita, termasuk materi, gerak, perpindahan, dan energi beserta interaksinya, merupakan definisi dari cabang ilmu ....`,
+        options: [
+          { key: 'A', text: 'Kimia' },
+          { key: 'B', text: 'Fisika' },
+          { key: 'C', text: 'Biologi' },
+          { key: 'D', text: 'Antropologi' },
+          { key: 'E', text: 'Sosial Budaya' }
+        ],
+        answer: 'B'
+      },
+      {
+        id: 12,
+        type: 'pg',
+        materi: 'Hakikat Fisika, Besaran, dan Pengukurannya',
+        text: `Ilmu fisika merupakan proses penemuan ilmiah melalui kegiatan eksperimen di laboratorium yang menuntut ketelitian, kehati-hatian, serta sikap tanggung jawab. Dalam perspektif Islam, setiap penuntut ilmu diajarkan untuk senantiasa menjaga amanah, berikhtiar mencegah bahaya (<em>la dharara wa la dhirar</em>—tidak membahayakan diri sendiri maupun orang lain), serta merawat kelestarian lingkungan sebagai bentuk rasa syukur kepada Allah SWT. Saat melakukan praktikum di laboratorium, seorang siswa melihat sebuah botol larutan yang pada labelnya tertera simbol peringatan seperti pada gambar di bawah ini.<br><br>Sebagai wujud penerapan prosedur keselamatan kerja dan sikap kehati-hatian dalam eksperimen fisika, tindakan pencegahan yang sebaiknya diambil siswa ketika menggunakan zat tersebut adalah ....`,
+        svgDiagram: `
+          <div class="my-4 p-4 bg-slate-50 border border-slate-200 rounded-2xl flex justify-center">
+            <svg viewBox="0 0 140 140" class="w-28 h-28" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="6" width="128" height="128" rx="8" fill="#f97316" stroke="#0f172a" stroke-width="4"/>
+              <path d="M70 22 C76 42, 96 52, 92 78 C98 70, 102 60, 100 50 C114 68, 112 96, 92 108 C96 96, 88 86, 78 82 C82 94, 74 106, 64 110 C50 104, 42 90, 48 74 C44 82, 42 90, 46 102 C30 92, 30 66, 46 50 C44 60, 48 68, 54 72 C50 52, 62 38, 70 22 Z" fill="#0f172a"/>
+              <line x1="36" y1="115" x2="104" y2="115" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+        `,
+        options: [
+          { key: 'A', text: 'Mencampurkan zat tersebut dengan bahan kimia lain secara acak untuk menguji tingkat ketahanannya terhadap api' },
+          { key: 'B', text: 'Membiarkan tutup botol tetap terbuka selama praktikum berlangsung agar uap zat di dalamnya cepat menguap ke udara' },
+          { key: 'C', text: 'Menyimpan botol zat tersebut di atas meja praktikum yang terkena sinar matahari langsung agar suhunya tetap hangat' },
+          { key: 'D', text: 'Menjauhkan botol zat tersebut dari sumber api, nyala pembakar spiritus, percikan listrik, maupun paparan panas berlebih' },
+          { key: 'E', text: 'Memanaskan zat tersebut secara langsung di atas nyala api terbuka untuk mempercepat proses pengamatan eksperimen' }
+        ],
+        answer: 'D'
+      },
+      {
+        id: 13,
+        type: 'pg',
+        materi: 'Hakikat Fisika, Besaran, dan Pengukurannya',
+        text: `Dalam ajaran Islam, manusia diperintahkan untuk senantiasa menggunakan akal pikiran guna meneliti tanda-tanda kebesaran Allah SWT di alam semesta (ayat-ayat kauniyah). Suatu hari, Fatimah mengamati bahwa air hujan yang ditampung di dalam ember logam terasa lebih cepat dingin pada malam hari dibandingkan air yang ditampung di dalam ember plastik dengan volume yang sama. Untuk membuktikan penyebab fenomena tersebut secara ilmiah, Fatimah melakukan serangkaian tahapan penyelidikan berikut:<br>
+        (1) Menyusun hipotesis bahwa perbedaan jenis bahan wadah memengaruhi laju penurunan suhu air.<br>
+        (2) Mengukur dan mencatat perubahan suhu air di dalam ember logam serta ember plastik setiap 10 menit menggunakan termometer.<br>
+        (3) Merumuskan pertanyaan penelitian: "Apakah jenis bahan wadah berpengaruh terhadap laju penurunan suhu air?"<br>
+        (4) Mengolah data hasil pengukuran dalam bentuk grafik dan menarik kesimpulan bahwa bahan logam melepas kalor lebih cepat daripada plastik.<br>
+        (5) Mengamati fenomena perbedaan suhu air pada kedua jenis ember setelah hujan reda.<br><br>
+        Urutan langkah-langkah metode ilmiah yang tepat dilakukan oleh Fatimah dalam menyelidiki fenomena tersebut adalah ....`,
+        options: [
+          { key: 'A', text: '(1) – (3) – (5) – (2) – (4)' },
+          { key: 'B', text: '(3) – (5) – (1) – (2) – (4)' },
+          { key: 'C', text: '(5) – (1) – (3) – (2) – (4)' },
+          { key: 'D', text: '(5) – (3) – (1) – (2) – (4)' },
+          { key: 'E', text: '(5) – (3) – (2) – (1) – (4)' }
+        ],
+        answer: 'D'
+      },
+      {
+        id: 14,
+        type: 'pg',
+        materi: 'Hakikat Fisika, Besaran, dan Pengukurannya',
+        text: `Islam mengajarkan umatnya untuk senantiasa bersikap <em>itqan</em> (profesional, cermat, dan teliti) serta menjunjung tinggi kejujuran dalam mengukur sesuatu agar tidak merugikan pihak lain, sebagaimana pesan Al-Qur'an untuk menegakkan timbangan dan ukuran dengan adil (QS. Ar-Rahman: 9). Sebagai wujud penerapan nilai ketelitian tersebut dalam praktikum Fisika di laboratorium, Ahmad dan kelompoknya menggunakan jangka sorong untuk mengukur dimensi sebuah cincin logam meliputi diameter luar, diameter dalam, dan kedalaman rongga cincin, karena mistar biasa tidak mampu memberikan ketelitian hingga sepersepuluh milimeter.<br><br>Berdasarkan narasi di atas, pernyataan yang benar mengenai jangka sorong adalah ....`,
+        options: [
+          { key: 'A', text: 'Jangka sorong adalah alat ukur panjang dengan ketelitian 0,01 mm yang menggunakan rahang atas untuk mengukur diameter luar benda' },
+          { key: 'B', text: 'Jangka sorong adalah alat ukur panjang dengan nilai skala terkecil 0,1 mm yang menggunakan tangkai ukur di ujung batang untuk mengukur kedalaman lubang' },
+          { key: 'C', text: 'Jangka sorong adalah alat ukur besaran massa dengan tingkat ketelitian 0,1 cm yang memiliki skala nonius tetap pada batang utamanya' },
+          { key: 'D', text: 'Jangka sorong adalah alat ukur panjang dengan ketelitian 1 mm yang menggunakan rahang bawah untuk mengukur diameter dalam cincin' },
+          { key: 'E', text: 'Jangka sorong adalah alat ukur ketebalan benda sangat tipis dengan nilai skala terkecil 0,001 cm yang hanya memiliki satu pasang rahang pengukur' }
+        ],
+        answer: 'B'
+      },
+      {
+        id: 15,
+        type: 'pg',
+        materi: 'Hakikat Fisika, Besaran, dan Pengukurannya',
+        text: `Saat melakukan praktik pengukuran di laboratorium, Dimas mendapati bahwa hasil pembacaan diameter sebuah kelereng menggunakan penggaris berbeda cukup jauh dengan hasil pengukuran yang dilakukan temannya menggunakan jangka sorong. Dimas pun mempertanyakan alat ukur manakah yang memberikan tingkat ketelitian lebih baik untuk benda berbentuk bola kecil. Ia menduga bahwa jangka sorong memiliki skala terkecil yang lebih halus sehingga ketidakpastian pengukurannya lebih kecil dibandingkan penggaris. Untuk membuktikannya, Dimas melakukan pengukuran berulang sebanyak lima kali pada kelereng yang sama menggunakan kedua alat tersebut dan mencatat seluruh hasilnya dalam tabel. Setelah menghitung nilai rata-rata serta ketidakpastian relatif dari kedua kelompok data, Dimas menyimpulkan bahwa jangka sorong jauh lebih presisi dan akurat untuk mengukur diameter kelereng dibandingkan penggaris.<br><br>Berdasarkan narasi praktik pengukuran tersebut, urutan prosedur metode ilmiah yang diterapkan Dimas secara sistematis adalah ....`,
+        options: [
+          { key: 'A', text: 'Melakukan observasi – menyusun hipotesis – merumuskan masalah – melakukan eksperimen – menarik kesimpulan' },
+          { key: 'B', text: 'Merumuskan masalah – melakukan observasi – menyusun hipotesis – menganalisis data – menarik kesimpulan' },
+          { key: 'C', text: 'Melakukan observasi – merumuskan masalah – menyusun hipotesis – melakukan eksperimen – menganalisis data – menarik kesimpulan' },
+          { key: 'D', text: 'Menyusun hipotesis – melakukan observasi – merumuskan masalah – melakukan eksperimen – menarik kesimpulan' },
+          { key: 'E', text: 'Melakukan observasi – merumuskan masalah – melakukan eksperimen – menyusun hipotesis – menganalisis data – menarik kesimpulan' }
+        ],
+        answer: 'C'
+      },
+      {
+        id: 16,
+        type: 'pg',
+        materi: 'Hakikat Fisika, Besaran, dan Pengukurannya',
+        text: `Dalam kegiatan praktikum fisika dasar, lima kelompok peserta didik melakukan pengukuran beberapa besaran fisis yang berbeda menggunakan alat ukur dengan tingkat ketelitian masing-masing. Saat menyusun laporan praktikum, guru mengingatkan bahwa setiap digit yang tercatat pada hasil pengukuran mencerminkan tingkat ketelitian alat ukur sehingga harus mengikuti aturan penulisan angka penting.<br><br>Dari daftar data hasil pengukuran kelima kelompok tersebut, hasil pengukuran berikut yang <strong>tidak</strong> memiliki 3 angka penting adalah ....`,
+        options: [
+          { key: 'A', text: '0,00580 km' },
+          { key: 'B', text: '0,0903 A' },
+          { key: 'C', text: '3,50 L' },
+          { key: 'D', text: '87<u>0</u> g' },
+          { key: 'E', text: '34.540,0 cm' }
+        ],
+        answer: 'E'
+      },
+      {
+        id: 17,
+        type: 'pg',
+        materi: 'Hakikat Fisika, Besaran, dan Pengukurannya',
+        text: `Dalam ajaran Islam, manusia diperintahkan untuk senantiasa menjaga keteraturan, amanah, dan keadilan dalam setiap aktivitas pengukuran maupun takaran, sebagaimana tercermin dalam ketelitian ibadah dan muamalah sehari-hari. Di balik keteraturan alam semesta dan aktivitas ibadah tersebut, ilmu fisika mengklasifikasikan besaran-besaran dasar yang menjadi fondasi bagi seluruh pengukuran di alam ini ke dalam tujuh besaran pokok Sistem Internasional (SI).<br><br>Di antara kelompok besaran berikut, yang seluruhnya termasuk besaran pokok dalam Sistem Internasional (SI) adalah ....`,
+        options: [
+          { key: 'A', text: 'Panjang, luas, waktu, jumlah zat' },
+          { key: 'B', text: 'Kuat arus listrik, intensitas cahaya, suhu, waktu' },
+          { key: 'C', text: 'Volume, suhu, massa, kuat arus listrik' },
+          { key: 'D', text: 'Kuat arus listrik, panjang, massa, tekanan' },
+          { key: 'E', text: 'Intensitas cahaya, kecepatan, percepatan, waktu' }
+        ],
+        answer: 'B'
+      },
+      {
+        id: 18,
+        type: 'pg',
+        materi: 'Hakikat Fisika, Besaran, dan Pengukurannya',
+        text: `Dalam ajaran Islam, Al-Qur'an mengingatkan bahwa Allah SWT menciptakan segala sesuatu di alam semesta dengan ukuran, ketetapan, dan keseimbangan yang sempurna (<em>Qadar</em>), sebagaimana termaktub dalam QS. Al-Qamar ayat 49: <em>"Sesungguhnya Kami menciptakan segala sesuatu menurut ukuran."</em> Melalui tadabur alam dan ilmu fisika, manusia mempelajari hukum-hukum keseimbangan tersebut dengan merumuskan berbagai besaran turunan dari besaran-besaran pokoknya menggunakan analisis dimensi.<br><br>Apabila dalam suatu kajian fisis mengenai keseimbangan gaya pada luas bidang tertentu diperoleh persamaan dimensi [M][L]<sup>-1</sup>[T]<sup>-2</sup> maka besaran yang dimaksud adalah ….`,
+        options: [
+          { key: 'A', text: 'Tekanan' },
+          { key: 'B', text: 'Gaya' },
+          { key: 'C', text: 'Energi' },
+          { key: 'D', text: 'Momentum' },
+          { key: 'E', text: 'Percepatan' }
+        ],
+        answer: 'A'
+      },
+      {
+        id: 19,
+        type: 'pg',
+        materi: 'Hakikat Fisika, Besaran, dan Pengukurannya',
+        text: `Pada hari Minggu pagi, Rara membantu kakeknya berjualan bawang merah di pasar tradisional. Sebelum membuka lapak, kakek selalu berpesan kepada Rara agar menjaga kejujuran dan menyempurnakan takaran maupun timbangan saat melayani pembeli, karena dalam Islam mengurangi timbangan merupakan perbuatan zalim yang dilarang keras oleh Allah SWT, sebagaimana firman-Nya dalam QS. Al-Muthaffifin ayat 1–3. Saat seorang pembeli meminta bawang merah sebanyak 2,5 kg, Rara harus memilih alat ukur massa yang tepat agar hasil penimbangannya akurat, amanah, dan sesuai dengan kapasitas barang yang ditimbang.<br><br>Berdasarkan narasi tersebut, alat ukur yang paling tepat digunakan Rara untuk menimbang bawang merah tersebut adalah ....`,
+        options: [
+          { key: 'A', text: 'Jangka sorong (ketelitian 0,1 mm)' },
+          { key: 'B', text: 'Mikrometer sekrup (ketelitian 0,01 mm)' },
+          { key: 'C', text: 'Neraca Ohaus 4 lengan (kapasitas maksimal 311 gram)' },
+          { key: 'D', text: 'Timbangan bebek / timbangan meja pasar dengan anak timbangan (kapasitas 10 kg)' },
+          { key: 'E', text: 'Neraca Ohaus 3 lengan laboratorium (kapasitas maksimal 610 gram)' }
+        ],
+        answer: 'D'
+      },
+      {
+        id: 20,
+        type: 'pg',
+        materi: 'Hakikat Fisika, Besaran, dan Pengukurannya',
+        text: `Dalam kegiatan praktikum IPA, Naira dan teman-teman kelasnya melakukan pengukuran panjang menggunakan mistar. Guru IPA memberikan kebebasan kepada setiap siswa untuk memilih benda di sekitar kelas yang akan diukur, sembari mengingatkan pesan moral dalam ajaran Islam tentang pentingnya ketelitian, kejujuran, dan sikap <em>itqan</em> (bersungguh-sungguh serta profesional dalam mengerjakan sesuatu). Naira sangat berhati-hati saat mengukur sampul mushaf Al-Qur'an miliknya agar hasil pengukuran yang dicatat benar-benar akurat, amanah, dan terhindar dari kesalahan pembacaan skala (kesalahan paralaks).<br><br>Berdasarkan narasi tersebut, teknik pengukuran menggunakan mistar yang paling tepat diterapkan oleh Naira adalah ....`,
+        options: [
+          { key: 'A', text: 'Meletakkan ujung benda sejajar dengan tepi paling ujung kayu/plastik mistar dan membaca skala dari arah samping kanan agar terlihat jelas' },
+          { key: 'B', text: 'Mengimpitkan ujung benda pada skala 1 cm dan mengarahkan pandangan mata menyerong dari arah atas ke bawah saat membaca skala' },
+          { key: 'C', text: 'Mengimpitkan salah satu ujung benda tepat pada skala nol mistar serta mengarahkan pandangan mata tegak lurus terhadap skala yang dibaca' },
+          { key: 'D', text: 'Memegang mistar dalam posisi miring mengikuti lekuk benda dan membaca skala dari sudut kemiringan 45° agar bayangan garis tidak bertumpuk' },
+          { key: 'E', text: 'Menempatkan posisi mata agak ke kiri dari garis skala yang ditunjuk ujung benda untuk mengimbangi ketebalan mistar' }
+        ],
+        answer: 'C'
+      },
+      {
+        id: 21,
+        type: 'pg',
+        materi: 'Hakikat Fisika, Besaran, dan Pengukurannya',
+        text: `Dalam percobaan pengamatan pengaruh intensitas cahaya matahari terhadap pertumbuhan biji kacang hijau, Zafana merawat dan mengamati perkembangan kecambahnya dengan penuh kesabaran serta rasa syukur. Ia menyadari bahwa proses tumbuhnya biji kecil menjadi tanaman merupakan bukti kebesaran Allah SWT dalam menghidupkan tumbuhan di bumi, sebagaimana dijelaskan dalam QS. Al-An'am ayat 95 bahwa Allah menumbuhkan butir tumbuh-tumbuhan dan biji buah-buahan dengan aturan serta ukuran yang teratur. Untuk membuktikan keteraturan pertumbuhan tersebut secara ilmiah dan amanah, Zafana melakukan pengukuran pertambahan tinggi batang kecambah setiap hari menggunakan penggaris dan mencatatnya dalam tabel laporan menggunakan simbol besaran fisis yang baku.<br><br>Berdasarkan kaidah penulisan besaran dalam fisika, lambang untuk besaran panjang adalah ....`,
+        options: [
+          { key: 'A', text: '<em>l</em>' },
+          { key: 'B', text: '<em>A</em>' },
+          { key: 'C', text: '<em>cd</em>' },
+          { key: 'D', text: '<em>K</em>' },
+          { key: 'E', text: '<em>Mol</em>' }
+        ],
+        answer: 'A'
+      },
+      {
+        id: 22,
+        type: 'pg',
+        materi: 'Hakikat Fisika, Besaran, dan Pengukurannya',
+        text: `Dalam kegiatan praktikum lapangan, kelompok Bima mendapat tugas mengukur lebar saluran irigasi di sekitar sekolah menggunakan meteran gulung. Setelah melakukan pengukuran secara saksama, kelompok Bima mencatat bahwa lebar saluran irigasi tersebut adalah 350 cm. Namun, dalam format laporan resmi fisika yang diberikan oleh guru, seluruh data hasil pengukuran besaran panjang wajib dituliskan ke dalam satuan baku Sistem Internasional (SI), yaitu meter (m).<br><br>Berdasarkan hasil pengukuran kelompok Bima tersebut, nilai lebar saluran irigasi yang harus dituliskan pada laporan resmi adalah ....`,
+        options: [
+          { key: 'A', text: '0,035 m' },
+          { key: 'B', text: '0,35 m' },
+          { key: 'C', text: '3,5 m' },
+          { key: 'D', text: '35 m' },
+          { key: 'E', text: '3.500 m' }
+        ],
+        answer: 'C'
+      },
+      {
+        id: 23,
+        type: 'pg',
+        materi: 'Hakikat Fisika, Besaran, dan Pengukurannya',
+        text: `Dalam kegiatan praktikum fisika dasar untuk menyelidiki hubungan antara panjang pegas dan beban yang digantungkan, kelompok Dina mengukur pertambahan panjang seutas pegas setelah diberi beban logam. Dari hasil pengamatan, panjang pegas bertambah sejauh 4 cm saat digantungi sebuah anak timbangan logam yang tertera memiliki massa sebesar 250 gram. Sebelum memasukkan data tersebut ke dalam rumus gaya berat (w = m · g) pada laporan praktikum, guru mengingatkan bahwa seluruh besaran harus dikonversi terlebih dahulu ke dalam satuan baku Sistem Internasional (SI).<br><br>Berdasarkan narasi tersebut, nilai massa beban logam yang harus dituliskan kelompok Dina dalam satuan Sistem Internasional (kilogram) adalah ....`,
+        options: [
+          { key: 'A', text: '0,025 kg' },
+          { key: 'B', text: '0,25 kg' },
+          { key: 'C', text: '2,5 kg' },
+          { key: 'D', text: '25 kg' },
+          { key: 'E', text: '2.500 kg' }
+        ],
+        answer: 'B'
+      },
+      {
+        id: 24,
+        type: 'pg',
+        materi: 'Hakikat Fisika, Besaran, dan Pengukurannya',
+        text: `Dalam ajaran Islam, rukun iman dan rukun Islam menjadi fondasi utama yang kokoh bagi seorang muslim dalam menjalankan seluruh syariat ibadahnya, sehingga tidak dapat diubah-ubah maupun dikurangi. Prinsip serupa juga terdapat dalam keteraturan hukum alam ciptaan Allah SWT yang dipelajari dalam ilmu fisika. Untuk mengukur berbagai fenomena alam secara teratur dan seragam di seluruh dunia, para ilmuwan menetapkan kelompok besaran tertentu sebagai fondasi dasar.<br><br>Besaran yang menjadi dasar untuk menetapkan besaran-besaran lain serta satuannya telah ditetapkan terlebih dahulu dan tidak dapat diubah lagi disebut ....`,
+        options: [
+          { key: 'A', text: 'Besaran Pokok' },
+          { key: 'B', text: 'Besaran Turunan' },
+          { key: 'C', text: 'Besaran Skalar' },
+          { key: 'D', text: 'Besaran Vektor' },
+          { key: 'E', text: 'Besaran Waktu' }
+        ],
+        answer: 'A'
+      },
+      {
+        id: 25,
+        type: 'pg',
+        materi: 'Hakikat Fisika, Besaran, dan Pengukurannya',
+        text: `Pada sebuah laboratorium terdapat beberapa praktikan hendak melakukan eksperimen. Beragam eksperimen terjadi di dalam laboratorium. Seluruh praktikan sibuk dengan eksperimennya masing-masing. Beberapa praktikan pemula masih bingung membedakan besaran pokok dengan satuannya.<br><br>Pasangan besaran pokok, lambang besaran, satuan SI, dan lambang satuan yang tepat adalah ….`,
+        options: [
+          { key: 'A', text: 'Kuat Arus Listrik — Lambang: I — Satuan: Ampere (A)' },
+          { key: 'B', text: 'Suhu — Lambang: T — Satuan: Meter (m)' },
+          { key: 'C', text: 'Intensitas Cahaya — Lambang: Iv — Satuan: Sekon (s)' },
+          { key: 'D', text: 'Massa — Lambang: m — Satuan: Mole (Mol)' },
+          { key: 'E', text: 'Waktu — Lambang: n — Satuan: Candela (Cd)' }
+        ],
+        answer: 'A'
+      }
+    ];
+
+    // ==================== STATE APLIKASI ====================
+    let allStudents = [];
+    let allSubjects = [];
+    let submittedRecords = [];
+
+    let examState = {
+      isActive: false,
+      studentName: '',
+      subject: '',
+      questions: [],
+      currentIndex: 0,
+      answers: {},
+      doubts: {},
+      remainingSeconds: EXAM_CONFIG.durationMinutes * 60,
+      startTime: null,
+      violations: 0
+    };
+
+    let timerInterval = null;
+
+    // ==================== INITIALIZATION ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      setupSearchFilter();
+      fetchInitialData();
+      checkSavedSession();
+    });
+
+    // ==================== LOADING & MODAL HELPERS ====================
+    function showLoading(title, subtitle) {
+      document.getElementById('loadingTitle').textContent = title;
+      document.getElementById('loadingSubtitle').textContent = subtitle;
+      const overlay = document.getElementById('loadingOverlay');
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function hideLoading() {
+      const overlay = document.getElementById('loadingOverlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+
+    function showCustomModal({ type = 'info', title, message, confirmText = 'OK', cancelText = null, onConfirm = null }) {
+      const modal = document.getElementById('customModal');
+      const iconContainer = document.getElementById('modalIconContainer');
+      const titleEl = document.getElementById('modalTitle');
+      const msgEl = document.getElementById('modalMessage');
+      const actionsEl = document.getElementById('modalActions');
+
+      titleEl.textContent = title;
+      msgEl.innerHTML = message;
+
+      if (type === 'danger' || type === 'warning') {
+        iconContainer.className = 'w-12 h-12 rounded-xl flex items-center justify-center shrink-0 bg-red-100 text-red-600';
+        iconContainer.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>`;
+      } else {
+        iconContainer.className = 'w-12 h-12 rounded-xl flex items-center justify-center shrink-0 bg-brand-100 text-brand-700';
+        iconContainer.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+      }
+
+      actionsEl.innerHTML = '';
+
+      if (cancelText) {
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.className = 'w-full sm:w-auto px-4 py-2.5 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-sm rounded-xl transition';
+        cancelBtn.textContent = cancelText;
+        cancelBtn.onclick = () => closeCustomModal();
+        actionsEl.appendChild(cancelBtn);
+      }
+
+      const confirmBtn = document.createElement('button');
+      confirmBtn.type = 'button';
+      confirmBtn.className = type === 'danger'
+        ? 'w-full sm:w-auto px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white font-semibold text-sm rounded-xl transition shadow-sm'
+        : 'w-full sm:w-auto px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm rounded-xl transition shadow-sm';
+      confirmBtn.textContent = confirmText;
+      confirmBtn.onclick = () => {
+        closeCustomModal();
+        if (typeof onConfirm === 'function') onConfirm();
+      };
+      actionsEl.appendChild(confirmBtn);
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCustomModal() {
+      const modal = document.getElementById('customModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==================== FETCH DATA DARI GOOGLE APPS SCRIPT ====================
+    async function fetchInitialData() {
+      const statusDot = document.getElementById('statusDot');
+      const statusText = document.getElementById('statusText');
+
+      const fallbackStudents = [...DEFAULT_STUDENTS_X];
+      const fallbackSubjects = ["FISIKA"];
+
+      if (!GAS_URL || GAS_URL === "MASUKKAN_URL_WEB_APP_GAS_KELAS_X_DI_SINI") {
+        statusDot.className = "w-2.5 h-2.5 rounded-full bg-amber-500";
+        statusText.textContent = `Daftar siswa Kelas X siap (${fallbackStudents.length} siswa) - GAS_URL belum diisi`;
+        allStudents = fallbackStudents;
+        allSubjects = fallbackSubjects;
+        populateDropdowns();
+        return;
+      }
+
+      showLoading("Mengambil Data Peserta Kelas X", "Memuat daftar siswa dan mata pelajaran dari server sekolah...");
+      statusDot.className = "w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse";
+      statusText.textContent = "Menghubungkan ke server...";
+
+      try {
+        const response = await fetch(GAS_URL, { method: 'GET' });
+        if (!response.ok) throw new Error("Gagal merespons server.");
+        const data = await response.json();
+
+        allStudents = Array.isArray(data.daftarSiswa) && data.daftarSiswa.length > 0
+          ? data.daftarSiswa
+          : (Array.isArray(data.students) && data.students.length > 0 ? data.students : fallbackStudents);
+
+        allSubjects = Array.isArray(data.daftarMapel) && data.daftarMapel.length > 0
+          ? data.daftarMapel
+          : (Array.isArray(data.subjects) && data.subjects.length > 0 ? data.subjects : fallbackSubjects);
+
+        submittedRecords = Array.isArray(data.sudahUjian)
+          ? data.sudahUjian
+          : (Array.isArray(data.submitted) ? data.submitted : []);
+
+        populateDropdowns();
+        statusDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500";
+        statusText.textContent = `Terhubung (${allStudents.length} siswa Kelas X terdaftar)`;
+      } catch (error) {
+        console.error("Fetch Error:", error);
+        statusDot.className = "w-2.5 h-2.5 rounded-full bg-red-500";
+        statusText.textContent = "Gagal memuat dari server. Menggunakan daftar lokal Kelas X.";
+        allStudents = fallbackStudents;
+        allSubjects = fallbackSubjects;
+        populateDropdowns();
+      } finally {
+        hideLoading();
+      }
+    }
+
+    function populateDropdowns(filterText = '') {
+      const studentSelect = document.getElementById('studentSelect');
+      const subjectSelect = document.getElementById('subjectSelect');
+
+      const currentStudentVal = studentSelect.value;
+      studentSelect.innerHTML = '<option value="">-- Pilih Nama Siswa --</option>';
+
+      const keyword = filterText.toLowerCase().trim();
+      const filtered = allStudents.filter(name => String(name).toLowerCase().includes(keyword));
+
+      filtered.forEach(name => {
+        const opt = document.createElement('option');
+        opt.value = name;
+        opt.textContent = name;
+        studentSelect.appendChild(opt);
+      });
+
+      if (filtered.length === 1 && keyword !== '') {
+        studentSelect.value = filtered[0];
+      } else if (filtered.includes(currentStudentVal)) {
+        studentSelect.value = currentStudentVal;
+      }
+
+      const currentSubVal = subjectSelect.value;
+      subjectSelect.innerHTML = '<option value="">-- Pilih Mata Pelajaran --</option>';
+      allSubjects.forEach(sub => {
+        const opt = document.createElement('option');
+        opt.value = sub;
+        opt.textContent = sub;
+        subjectSelect.appendChild(opt);
+      });
+
+      if (currentSubVal && allSubjects.includes(currentSubVal)) {
+        subjectSelect.value = currentSubVal;
+      } else if (allSubjects.includes(EXAM_CONFIG.defaultSubject)) {
+        subjectSelect.value = EXAM_CONFIG.defaultSubject;
+      } else if (allSubjects.length > 0) {
+        subjectSelect.value = allSubjects[0];
+      }
+    }
+
+    function setupSearchFilter() {
+      const searchInput = document.getElementById('studentSearchInput');
+      searchInput.addEventListener('input', (e) => {
+        populateDropdowns(e.target.value);
+      });
+    }
+
+    // ==================== VALIDASI & MULAI UJIAN ====================
+    function isAlreadySubmitted(studentName, subject) {
+      const key = `cbt_x_submitted_${studentName}_${subject}`.toLowerCase();
+      if (localStorage.getItem(key) === 'true') return true;
+
+      return submittedRecords.some(rec => {
+        const rName = String(rec.nama || rec.studentName || rec.name || '').trim().toLowerCase();
+        const rSub = String(rec.mapel || rec.subject || '').trim().toLowerCase();
+        return rName === studentName.trim().toLowerCase() && rSub === subject.trim().toLowerCase();
+      });
+    }
+
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function handleStartExam() {
+      const studentName = document.getElementById('studentSelect').value.trim();
+      const subject = document.getElementById('subjectSelect').value.trim();
+
+      if (!studentName) {
+        showCustomModal({
+          type: 'warning',
+          title: 'Nama Belum Dipilih',
+          message: 'Silakan cari dan pilih nama lengkap Anda pada daftar siswa Kelas X terlebih dahulu.'
+        });
+        return;
+      }
+
+      if (!subject) {
+        showCustomModal({
+          type: 'warning',
+          title: 'Mata Pelajaran Belum Dipilih',
+          message: 'Silakan pilih mata pelajaran yang akan diujikan.'
+        });
+        return;
+      }
+
+      if (isAlreadySubmitted(studentName, subject)) {
+        showCustomModal({
+          type: 'danger',
+          title: 'Akses Ditolak',
+          message: `Peserta atas nama <strong>${studentName}</strong> tercatat sudah mengumpulkan ujian untuk mata pelajaran <strong>${subject}</strong>. Anda tidak diperkenankan mengerjakan ulang.`
+        });
+        return;
+      }
+
+      examState = {
+        isActive: true,
+        studentName: studentName,
+        subject: subject,
+        questions: shuffleArray(QUESTION_BANK),
+        currentIndex: 0,
+        answers: {},
+        doubts: {},
+        remainingSeconds: EXAM_CONFIG.durationMinutes * 60,
+        startTime: Date.now(),
+        violations: 0
+      };
+
+      saveSessionToLocalStorage();
+      enterExamUI();
+    }
+
+    // ==================== PERSISTENCE (LOCALSTORAGE KHUSUS KELAS X) ====================
+    const SESSION_STORAGE_KEY = 'cbt_asas_fisika_x_2026_active_session';
+
+    function saveSessionToLocalStorage() {
+      if (!examState.isActive) return;
+      try {
+        localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(examState));
+      } catch (e) {
+        console.warn('Gagal menyimpan ke localStorage:', e);
+      }
+    }
+
+    function checkSavedSession() {
+      try {
+        const saved = localStorage.getItem(SESSION_STORAGE_KEY);
+        if (!saved) return;
+        const parsed = JSON.parse(saved);
+        if (parsed && parsed.isActive && parsed.studentName && Array.isArray(parsed.questions) && parsed.questions.length > 0) {
+          if (isAlreadySubmitted(parsed.studentName, parsed.subject)) {
+            localStorage.removeItem(SESSION_STORAGE_KEY);
+            return;
+          }
+          examState = parsed;
+          enterExamUI();
+        }
+      } catch (e) {
+        console.error('Gagal memulihkan sesi:', e);
+      }
+    }
+
+    // ==================== ENTER EXAM UI & ANTI-CHEAT ====================
+    function enterExamUI() {
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('finishView').classList.add('hidden');
+      document.getElementById('examView').classList.remove('hidden');
+
+      document.getElementById('headerStudentName').textContent = examState.studentName;
+      document.getElementById('headerSubject').textContent = examState.subject;
+      updateViolationUI();
+
+      renderQuestion();
+      renderNavGrid();
+      startTimer();
+      activateAntiCheat();
+    }
+
+    function activateAntiCheat() {
+      document.addEventListener('visibilitychange', handleVisibilityChange);
+    }
+
+    function handleVisibilityChange() {
+      if (document.hidden && examState.isActive) {
+        examState.violations += 1;
+        saveSessionToLocalStorage();
+        updateViolationUI();
+
+        showCustomModal({
+          type: 'danger',
+          title: 'Peringatan Pelanggaran Ujian!',
+          message: `Sistem mendeteksi Anda meninggalkan halaman ujian atau berpindah tab/aplikasi.<br><br>Total pelanggaran tercatat: <strong>${examState.violations} kali</strong>. Data ini akan dilaporkan otomatis ke server pengawas ujian.`
+        });
+      }
+    }
+
+    function updateViolationUI() {
+      const badge = document.getElementById('violationBadge');
+      const countEl = document.getElementById('violationCountDisplay');
+      countEl.textContent = examState.violations;
+      if (examState.violations > 0) {
+        badge.classList.remove('hidden');
+        badge.classList.add('flex');
+      }
+    }
+
+    // ==================== COUNTDOWN TIMER ====================
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      updateTimerDisplay();
+
+      timerInterval = setInterval(() => {
+        if (!examState.isActive) {
+          clearInterval(timerInterval);
+          return;
+        }
+
+        examState.remainingSeconds -= 1;
+        saveSessionToLocalStorage();
+        updateTimerDisplay();
+
+        if (examState.remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          examState.remainingSeconds = 0;
+          updateTimerDisplay();
+          submitExamToServer(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(examState.remainingSeconds / 60);
+      const secs = examState.remainingSeconds % 60;
+      const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      const display = document.getElementById('timerDisplay');
+      const box = document.getElementById('timerBox');
+
+      display.textContent = formatted;
+
+      if (examState.remainingSeconds <= 300) {
+        box.classList.remove('bg-slate-900');
+        box.classList.add('bg-red-600');
+      } else {
+        box.classList.add('bg-slate-900');
+        box.classList.remove('bg-red-600');
+      }
+    }
+
+    // ==================== RENDER SOAL & INTERAKSI JAWABAN ====================
+    function isQuestionAnswered(q) {
+      const ans = examState.answers[q.id];
+      if (!ans) return false;
+      if (q.type === 'pg') return typeof ans === 'string' && ans.length > 0;
+      if (q.type === 'pgk') return Array.isArray(ans) && ans.length > 0;
+      if (q.type === 'bs') {
+        return q.statements.every(st => ans[st.key] === 'B' || ans[st.key] === 'S');
+      }
+      return false;
+    }
+
+    function renderQuestion() {
+      const q = examState.questions[examState.currentIndex];
+      const container = document.getElementById('questionContainer');
+
+      document.getElementById('currentQuestionNum').textContent = examState.currentIndex + 1;
+      const badgeEl = document.getElementById('questionTypeBadge');
+      if (q.type === 'pg') {
+        badgeEl.textContent = 'Pilihan Ganda';
+        badgeEl.className = 'px-3 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200/70 font-semibold text-xs rounded-lg';
+      } else if (q.type === 'pgk') {
+        badgeEl.textContent = 'Pilihan Ganda Kompleks (Pilih > 1)';
+        badgeEl.className = 'px-3 py-1 bg-purple-50 text-purple-700 border border-purple-200/70 font-semibold text-xs rounded-lg';
+      } else if (q.type === 'bs') {
+        badgeEl.textContent = 'Benar / Salah';
+        badgeEl.className = 'px-3 py-1 bg-sky-50 text-sky-700 border border-sky-200/70 font-semibold text-xs rounded-lg';
+      }
+
+      document.getElementById('prevBtn').disabled = examState.currentIndex === 0;
+      const nextBtn = document.getElementById('nextBtn');
+      if (examState.currentIndex === examState.questions.length - 1) {
+        nextBtn.innerHTML = `<span>Selesai</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>`;
+        nextBtn.onclick = () => confirmSubmitExam();
+      } else {
+        nextBtn.innerHTML = `<span>Selanjutnya</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>`;
+        nextBtn.onclick = () => navigateQuestion(1);
+      }
+
+      const isDoubt = !!examState.doubts[q.id];
+      const doubtIcon = document.getElementById('doubtCheckboxIcon');
+      if (isDoubt) {
+        doubtIcon.innerHTML = `<svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>`;
+      } else {
+        doubtIcon.innerHTML = '';
+      }
+
+      let html = `
+        <div class="text-slate-800 text-sm sm:text-base leading-relaxed space-y-3">
+          <div>${q.text}</div>
+          ${q.svgDiagram ? q.svgDiagram : ''}
+        </div>
+      `;
+
+      if (q.type === 'pg') {
+        const selected = examState.answers[q.id] || '';
+        html += `<div class="space-y-3 pt-2">`;
+        q.options.forEach(opt => {
+          const isChecked = selected === opt.key;
+          html += `
+            <label onclick="selectSingleOption(${q.id}, '${opt.key}')" class="flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 cursor-pointer transition ${isChecked ? 'border-brand-600 bg-brand-50/60 shadow-xs' : 'border-slate-200/80 hover:border-brand-300 hover:bg-slate-50'}">
+              <div class="w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5 transition ${isChecked ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-600'}">
+                ${opt.key}
+              </div>
+              <div class="text-sm sm:text-base text-slate-800 leading-snug pt-0.5">${opt.text}</div>
+            </label>
+          `;
+        });
+        html += `</div>`;
+      } else if (q.type === 'pgk') {
+        const selectedArr = Array.isArray(examState.answers[q.id]) ? examState.answers[q.id] : [];
+        html += `<div class="space-y-3 pt-2">`;
+        q.options.forEach(opt => {
+          const isChecked = selectedArr.includes(opt.key);
+          html += `
+            <label onclick="toggleMultiOption(${q.id}, '${opt.key}')" class="flex items-start gap-3.5 p-3.5 sm:p-4 rounded-2xl border-2 cursor-pointer transition ${isChecked ? 'border-brand-600 bg-brand-50/60 shadow-xs' : 'border-slate-200/80 hover:border-brand-300 hover:bg-slate-50'}">
+              <div class="w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 mt-0.5 transition ${isChecked ? 'bg-brand-600 border-brand-600 text-white' : 'border-slate-300 bg-white'}">
+                ${isChecked ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>' : ''}
+              </div>
+              <div class="text-sm sm:text-base text-slate-800 leading-snug">
+                <span class="font-bold text-slate-700 mr-1">${opt.key}.</span> ${opt.text}
+              </div>
+            </label>
+          `;
+        });
+        html += `</div>`;
+      } else if (q.type === 'bs') {
+        const currentBs = examState.answers[q.id] || {};
+        html += `
+          <div class="overflow-x-auto border border-slate-200 rounded-2xl mt-2">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 text-xs sm:text-sm border-b border-slate-200">
+                  <th class="p-3.5 font-bold">Pernyataan</th>
+                  <th class="p-3.5 font-bold text-center w-20 sm:w-24">Benar</th>
+                  <th class="p-3.5 font-bold text-center w-20 sm:w-24">Salah</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-sm">
+        `;
+        q.statements.forEach(st => {
+          const val = currentBs[st.key] || '';
+          html += `
+            <tr class="hover:bg-slate-50/70 transition">
+              <td class="p-3.5 text-slate-800 leading-relaxed">
+                <span class="font-bold text-slate-700 mr-1">${st.key}.</span> ${st.text}
+              </td>
+              <td class="p-3 text-center">
+                <button type="button" onclick="selectTrueFalse(${q.id}, '${st.key}', 'B')" class="w-9 h-9 rounded-xl font-bold text-xs transition border-2 ${val === 'B' ? 'bg-emerald-600 border-emerald-600 text-white shadow-sm' : 'bg-white border-slate-300 text-slate-500 hover:border-emerald-400'}">
+                  B
+                </button>
+              </td>
+              <td class="p-3 text-center">
+                <button type="button" onclick="selectTrueFalse(${q.id}, '${st.key}', 'S')" class="w-9 h-9 rounded-xl font-bold text-xs transition border-2 ${val === 'S' ? 'bg-rose-600 border-rose-600 text-white shadow-sm' : 'bg-white border-slate-300 text-slate-500 hover:border-rose-400'}">
+                  S
+                </button>
+              </td>
+            </tr>
+          `;
+        });
+        html += `</tbody></table></div>`;
+      }
+
+      container.innerHTML = html;
+      updateAnsweredCounter();
+    }
+
+    function selectSingleOption(questionId, key) {
+      examState.answers[questionId] = key;
+      saveSessionToLocalStorage();
+      renderQuestion();
+      renderNavGrid();
+    }
+
+    function toggleMultiOption(questionId, key) {
+      let current = Array.isArray(examState.answers[questionId]) ? [...examState.answers[questionId]] : [];
+      if (current.includes(key)) {
+        current = current.filter(k => k !== key);
+      } else {
+        current.push(key);
+        current.sort();
+      }
+      examState.answers[questionId] = current;
+      saveSessionToLocalStorage();
+      renderQuestion();
+      renderNavGrid();
+    }
+
+    function selectTrueFalse(questionId, statementKey, value) {
+      if (!examState.answers[questionId] || typeof examState.answers[questionId] !== 'object') {
+        examState.answers[questionId] = {};
+      }
+      examState.answers[questionId][statementKey] = value;
+      saveSessionToLocalStorage();
+      renderQuestion();
+      renderNavGrid();
+    }
+
+    function toggleDoubt() {
+      const q = examState.questions[examState.currentIndex];
+      examState.doubts[q.id] = !examState.doubts[q.id];
+      saveSessionToLocalStorage();
+      renderQuestion();
+      renderNavGrid();
+    }
+
+    function navigateQuestion(step) {
+      const target = examState.currentIndex + step;
+      if (target >= 0 && target < examState.questions.length) {
+        examState.currentIndex = target;
+        saveSessionToLocalStorage();
+        renderQuestion();
+        renderNavGrid();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function jumpToQuestion(index) {
+      examState.currentIndex = index;
+      saveSessionToLocalStorage();
+      renderQuestion();
+      renderNavGrid();
+      const backdrop = document.getElementById('navPanelBackdrop');
+      if (!backdrop.classList.contains('hidden') && window.innerWidth < 1024) {
+        toggleMobileNav();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileNav() {
+      const backdrop = document.getElementById('navPanelBackdrop');
+      backdrop.classList.toggle('hidden');
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById('questionNavGrid');
+      grid.innerHTML = '';
+
+      examState.questions.forEach((q, idx) => {
+        const isCurrent = idx === examState.currentIndex;
+        const isDoubt = !!examState.doubts[q.id];
+        const isAnswered = isQuestionAnswered(q);
+
+        let colorClass = 'bg-slate-100 text-slate-700 hover:bg-slate-200 border-slate-200';
+        if (isDoubt) {
+          colorClass = 'bg-amber-400 text-slate-900 border-amber-500 font-bold';
+        } else if (isAnswered) {
+          colorClass = 'bg-emerald-500 text-white border-emerald-600 font-bold';
+        }
+
+        const activeRing = isCurrent ? 'ring-2 ring-offset-2 ring-slate-900 scale-105' : '';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `h-10 rounded-xl border text-xs font-semibold transition flex items-center justify-center ${colorClass} ${activeRing}`;
+        btn.textContent = idx + 1;
+        btn.onclick = () => jumpToQuestion(idx);
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateAnsweredCounter() {
+      const answeredCount = examState.questions.filter(q => isQuestionAnswered(q)).length;
+      document.getElementById('answeredProgressText').textContent = `${answeredCount} / ${examState.questions.length}`;
+    }
+
+    // ==================== PENILAIAN OTOMATIS (SKOR OBJEKTIF) ====================
+    function calculateScore() {
+      let totalCorrectPoints = 0;
+      const maxQuestions = QUESTION_BANK.length; // 25 soal
+      const detailAnswers = {};
+
+      const sortedQuestions = [...QUESTION_BANK].sort((a, b) => a.id - b.id);
+
+      sortedQuestions.forEach(q => {
+        const userAns = examState.answers[q.id];
+        let isCorrect = false;
+        let questionPoints = 0;
+
+        if (q.type === 'pg') {
+          isCorrect = userAns === q.answer;
+          questionPoints = isCorrect ? 1 : 0;
+        } else if (q.type === 'pgk') {
+          const uArr = Array.isArray(userAns) ? [...userAns].sort() : [];
+          const kArr = [...q.answer].sort();
+          isCorrect = uArr.length === kArr.length && uArr.every((val, i) => val === kArr[i]);
+          questionPoints = isCorrect ? 1 : 0;
+        } else if (q.type === 'bs') {
+          const uObj = (userAns && typeof userAns === 'object') ? userAns : {};
+          const keys = Object.keys(q.answer);
+          const correctCount = keys.filter(k => uObj[k] === q.answer[k]).length;
+          isCorrect = correctCount === keys.length;
+          questionPoints = correctCount / keys.length;
+        }
+
+        totalCorrectPoints += questionPoints;
+
+        detailAnswers[`No_${q.id}`] = {
+          tipe: q.type.toUpperCase(),
+          jawaban_siswa: userAns || null,
+          kunci: q.answer,
+          benar: isCorrect
+        };
+      });
+
+      const finalScore = Number(((totalCorrectPoints / maxQuestions) * 100).toFixed(2));
+      return { finalScore, detailAnswers };
+    }
+
+    // ==================== KONFIRMASI & PENGIRIMAN JAWABAN ====================
+    function confirmSubmitExam() {
+      const answeredCount = examState.questions.filter(q => isQuestionAnswered(q)).length;
+      const unansweredCount = examState.questions.length - answeredCount;
+      const doubtCount = Object.values(examState.doubts).filter(Boolean).length;
+
+      let warningDetails = `Anda telah menjawab <strong>${answeredCount}</strong> dari <strong>${examState.questions.length}</strong> soal.`;
+      if (unansweredCount > 0) {
+        warningDetails += `<br><span class="text-red-600 font-semibold">• Masih ada ${unansweredCount} soal yang belum dijawab.</span>`;
+      }
+      if (doubtCount > 0) {
+        warningDetails += `<br><span class="text-amber-600 font-semibold">• Masih ada ${doubtCount} soal ditandai ragu-ragu.</span>`;
+      }
+      warningDetails += `<br><br>Apakah Anda yakin ingin mengakhiri dan mengumpulkan ujian sekarang? Jawaban yang sudah dikirim tidak dapat diubah kembali.`;
+
+      showCustomModal({
+        type: unansweredCount > 0 ? 'warning' : 'info',
+        title: 'Konfirmasi Kumpulkan Ujian',
+        message: warningDetails,
+        confirmText: 'Ya, Kumpulkan Ujian',
+        cancelText: 'Periksa Kembali',
+        onConfirm: () => submitExamToServer(false)
+      });
+    }
+
+    async function submitExamToServer(isAutoSubmit = false) {
+      if (timerInterval) clearInterval(timerInterval);
+      examState.isActive = false;
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+
+      const { finalScore, detailAnswers } = calculateScore();
+
+      const elapsedSeconds = Math.max(1, (EXAM_CONFIG.durationMinutes * 60) - examState.remainingSeconds);
+      const durMins = Math.floor(elapsedSeconds / 60);
+      const durSecs = elapsedSeconds % 60;
+      const durationFormatted = `${durMins} menit ${durSecs} detik`;
+
+      const now = new Date();
+      const timestampFormatted = now.toLocaleString('id-ID', {
+        dateStyle: 'medium',
+        timeStyle: 'medium'
+      });
+
+      const payload = {
+        timestamp: now.toISOString(),
+        waktu_lokal: timestampFormatted,
+        nama_siswa: examState.studentName,
+        mata_pelajaran: examState.subject,
+        kelas: EXAM_CONFIG.grade,
+        skor_objektif: finalScore,
+        detail_jawaban: JSON.stringify(detailAnswers),
+        jumlah_pindah_tab: examState.violations,
+        durasi_pengerjaan: durationFormatted,
+        keterangan: isAutoSubmit ? 'Waktu Habis (Otomatis)' : 'Dikumpulkan Siswa'
+      };
+
+      showLoading(
+        isAutoSubmit ? "Waktu Ujian Habis!" : "Mengirim Jawaban...",
+        "Sedang menyimpan lembar jawaban Anda ke server SMA IT Al Ishlah..."
+      );
+
+      try {
+        if (GAS_URL && GAS_URL !== "MASUKKAN_URL_WEB_APP_GAS_KELAS_X_DI_SINI") {
+          await fetch(GAS_URL, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'text/plain;charset=utf-8'
+            },
+            body: JSON.stringify(payload)
+          });
+        } else {
+          await new Promise(resolve => setTimeout(resolve, 900));
+          console.log("Payload CBT Kelas X siap dikirim ke GAS:", payload);
+        }
+
+        const submittedFlagKey = `cbt_x_submitted_${examState.studentName}_${examState.subject}`.toLowerCase();
+        localStorage.setItem(submittedFlagKey, 'true');
+        localStorage.removeItem(SESSION_STORAGE_KEY);
+
+        hideLoading();
+        showFinishScreen(timestampFormatted, durationFormatted);
+      } catch (error) {
+        console.error("Gagal mengirim jawaban:", error);
+        hideLoading();
+        showCustomModal({
+          type: 'danger',
+          title: 'Koneksi Terputus',
+          message: 'Gagal mengirim jawaban ke server sekolah karena gangguan jaringan. Pastikan internet Anda aktif lalu klik Coba Kirim Ulang.',
+          confirmText: 'Coba Kirim Ulang',
+          onConfirm: () => submitExamToServer(isAutoSubmit)
+        });
+      }
+    }
+
+    function showFinishScreen(timestampStr, durationStr) {
+      document.getElementById('examView').classList.add('hidden');
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('finishView').classList.remove('hidden');
+
+      document.getElementById('receiptName').textContent = examState.studentName;
+      document.getElementById('receiptSubject').textContent = examState.subject;
+      document.getElementById('receiptTimestamp').textContent = timestampStr;
+      document.getElementById('receiptDuration').textContent = durationStr;
+    }
+  </script>
+</body>
+</html>
